@@ -33,7 +33,4 @@ public class BoardsPage extends BasePage{
         clickWait(btnCreateNewBoard);
     }
 
-    public void typeNewBoardName(String boardName){
-
-    }
 }
