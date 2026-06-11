@@ -34,7 +34,7 @@ public class LoginPage extends BasePage {
     @FindBy(id = "username-uid1-error")
     WebElement errorEmailAlert;
 
-    @FindBy(id="password-error")
+    @FindBy(id = "password-error")
     WebElement errorPswAlert;
 
     public void login(User user) {
@@ -46,46 +46,44 @@ public class LoginPage extends BasePage {
         btnSubmit.click();
     }
 
-    public boolean isEmailWrong(User user) {
+    public void wrongEmail(User user) {
         inputEmail.sendKeys(user.getEmail());
         btnContinue.click();
-        btnSignUp.isDisplayed();
-        return true;
     }
 
-    public boolean isPswWrong(User user) {
-        inputEmail.sendKeys(user.getEmail());
-        btnContinue.click();
-        clickWait(inputPassword);
-        inputPassword.sendKeys(user.getPassword());
-        btnSubmit.click();
-        resetPasswordAllert.isDisplayed();
-        return true;
+    public boolean isBtnSignUpDisplayed() {
+        return btnSignUp.isDisplayed();
+
     }
 
-    public boolean isEmailEmpty() {
+    public void emptyEmail(){
         btnContinue.click();
+    }
+
+    public boolean isBtnResetPswAlertDispayed() {
+        return resetPasswordAllert.isDisplayed();
+
+    }
+
+    public boolean isEmailAllertDisplayed() {
         errorEmailAlert.isDisplayed();
         return true;
     }
 
-    public boolean isPswEmpty(User user){
-        inputEmail.sendKeys(user.getEmail());
-        btnContinue.click();
-        clickWait(inputPassword);
-        btnSubmit.click();
+    public boolean isPswAllertDispalyed() {
         errorPswAlert.isDisplayed();
         return true;
     }
 
-    public String getEmailAlertText(){
-       return errorEmailAlert.getText();
+    public String getEmailAlertText() {
+        return errorEmailAlert.getText();
     }
 
     public String getPswAlertText() {
         return errorPswAlert.getText();
     }
-    public String getResetPswAlertText(){
+
+    public String getResetPswAlertText() {
         return resetPasswordAllert.getText();
     }
 }

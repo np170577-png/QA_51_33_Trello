@@ -14,6 +14,9 @@ import pages.LoginPage;
 import static utils.PropertiesReader.*;
 
 public class LoginTests extends AppManager {
+
+    SoftAssert softAssert = new SoftAssert();
+
     @BeforeMethod
     public void openLoginPage() {
         new HomePage(getDriver()).clickBtnLogin();
@@ -35,8 +38,9 @@ public class LoginTests extends AppManager {
                 .email("wrong789@gmail.com")
                 .password(getProperty("base.properties", "password"))
                 .build();
+        new LoginPage(getDriver()).wrongEmail(user);
 
-        Assert.assertTrue(new LoginPage(getDriver()).isEmailWrong(user));
+        Assert.assertTrue(new LoginPage(getDriver()).isBtnSignUpDisplayed());
 
     }
 
@@ -47,11 +51,9 @@ public class LoginTests extends AppManager {
                 .password("asdf%lkg")
                 .build();
 
-        LoginPage loginPage =new LoginPage(getDriver());
-
-        SoftAssert softAssert = new SoftAssert();
-
-        softAssert.assertTrue(loginPage.isPswWrong(user));
+        LoginPage loginPage = new LoginPage(getDriver());
+        loginPage.login(user);
+        softAssert.assertTrue(loginPage.isBtnResetPswAlertDispayed());
         softAssert.assertTrue(loginPage.getResetPswAlertText()
                 .contains("Incorrect email address and / or password."));
         softAssert.assertAll();
@@ -59,9 +61,10 @@ public class LoginTests extends AppManager {
 
     @Test
     public void loginNegativeEmptyEmail() {
-        SoftAssert softAssert = new SoftAssert();
+
         LoginPage loginPage = new LoginPage(getDriver());
-        softAssert.assertTrue(loginPage.isEmailEmpty());
+        loginPage.emptyEmail();
+        softAssert.assertTrue(loginPage.isEmailAllertDisplayed());
         softAssert.assertEquals(loginPage.getEmailAlertText(), "Enter an email address");
         softAssert.assertAll();
     }
@@ -70,11 +73,12 @@ public class LoginTests extends AppManager {
     public void loginNegativeEmptyPsw() {
         User user = User.builder()
                 .email(getProperty("base.properties", "email"))
+                .password("")
                 .build();
 
-        SoftAssert softAssert = new SoftAssert();
         LoginPage loginPage = new LoginPage(getDriver());
-        softAssert.assertTrue(loginPage.isPswEmpty(user));
+        loginPage.login(user);
+        softAssert.assertTrue(loginPage.isPswAllertDispalyed());
         softAssert.assertTrue(loginPage.getPswAlertText()
                 .contains("Enter your password"));
         softAssert.assertAll();

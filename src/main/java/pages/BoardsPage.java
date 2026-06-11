@@ -24,6 +24,23 @@ public class BoardsPage extends BasePage{
     @FindBy(xpath = "//input[@data-testid='create-board-title-input']")
     WebElement inputNewBoardName;
 
+    @FindBy(xpath = "//button[@data-testid='create-board-submit-button']")
+    WebElement btnCreate;
+
+    @FindBy(xpath = "//h2[@class='VmbXKMJLSqfD0U']")
+    WebElement messageBoardDelete;
+
+    @FindBy(xpath = "//button[@data-testid='header-member-menu-button']")
+    WebElement btnAccount;
+
+    @FindBy(xpath = "//a[@data-testid='manage-account-link']")
+    WebElement btnManageAccount;
+
+    public boolean isBtnCreateNotClickable(){
+        return new WebDriverWait(driver, Duration.ofSeconds(3))
+                .until(ExpectedConditions.not(ExpectedConditions.elementToBeClickable(btnCreate)));
+    }
+
     public boolean validateUrl(String url){
         return new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.urlContains(url));
@@ -31,8 +48,19 @@ public class BoardsPage extends BasePage{
 
     public void createNewBoard(Board board){
         clickWait(btnCreateNewBoard);
+        inputNewBoardName.sendKeys(board.getBoardTitle());
     }
-public void typeNewBoardName(){
 
-}
+    public void clickBtnCreate(){
+        clickWait(btnCreate);
+    }
+
+    public boolean validateMessageBoardDelete(String text){
+        return isTextElementPresent(messageBoardDelete, text);
+    }
+
+    public void openMyAccount() {
+        clickWait(btnAccount);
+        clickWait(btnManageAccount);
+    }
 }
